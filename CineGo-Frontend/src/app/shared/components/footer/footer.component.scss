@@ -1,0 +1,17 @@
+.cinema-footer {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.text-cinema-red {
+  color: #e63946;
+}
+
+.footer-link {
+  color: #64748b;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  &:hover {
+    color: #e63946;
+  }
+}

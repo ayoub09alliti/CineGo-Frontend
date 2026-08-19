@@ -1,0 +1,45 @@
+<footer class="cinema-footer mt-auto py-5">
+  <div class="container">
+    <div class="row g-4 align-items-center mb-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <mat-icon class="text-cinema-red">movie_filter</mat-icon>
+          <span class="fs-4 brand-font fw-bold text-dark">e<span class="text-cinema-red">Cine</span></span>
+        </div>
+        <p class="text-muted small mb-0">
+          Plateforme moderne de gestion de cinéma, réservation de billets en ligne et programmation des séances.
+        </p>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <h6 class="text-dark text-uppercase fw-bold mb-3 small">Navigation Rapide</h6>
+        <div class="d-flex flex-wrap gap-3 small">
+          <a routerLink="/films" class="footer-link">Films à l'Affiche</a>
+          <a routerLink="/seances" class="footer-link">Horaires & Séances</a>
+          <a routerLink="/mis-reservas" class="footer-link">Mes Réservations</a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-12">
+        <div class="p-3 glass-panel-gold rounded-3">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="badge bg-success">En Direct</span>
+            <span class="text-dark fw-bold small">Cinéma Ouvert 7j/7</span>
+          </div>
+          <p class="text-muted small mb-0">Séances quotidiennes de 14h00 à 00h30. Réservations en ligne instantanées.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="border-secondary opacity-25 my-4">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-muted small">
+      <div>&copy; {{ currentYear }} eCine Management System. Tous droits réservés.</div>
+      <div class="d-flex gap-3">
+        <span>Spring Boot & MySQL</span>
+        <span>•</span>
+        <span>Angular 19 & Material</span>
+      </div>
+    </div>
+  </div>
+</footer>

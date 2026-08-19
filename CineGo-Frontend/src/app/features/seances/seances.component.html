@@ -1,0 +1,56 @@
+<div class="container py-5 mt-4">
+  <!-- Header -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h1 class="fw-bold text-dark mb-1">Planning des Séances</h1>
+      <p class="text-muted small mb-0">Horaires de projection, attribution des salles et billetterie active</p>
+    </div>
+  </div>
+
+  <!-- Filter by Room Bar -->
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <button
+      class="btn btn-sm"
+      [class.btn-danger]="selectedSalleId() === null"
+      [class.btn-outline-secondary]="selectedSalleId() !== null"
+      (click)="selectedSalleId.set(null)">
+      Toutes les Salles
+    </button>
+    <button
+      *ngFor="let s of salles()"
+      class="btn btn-sm"
+      [class.btn-danger]="selectedSalleId() === s.id"
+      [class.btn-outline-secondary]="selectedSalleId() !== s.id"
+      (click)="selectedSalleId.set(s.id || null)">
+      Salle {{ s.numero }} ({{ s.capacite }} places)
+    </button>
+  </div>
+
+  <!-- Timeline Cards List -->
+  <div class="row g-3">
+    <div *ngFor="let sc of filteredSeances()" class="col-lg-6">
+      <div class="glass-panel p-3 d-flex flex-column flex-sm-row gap-3 align-items-center justify-content-between">
+        <div class="d-flex gap-3 align-items-center w-100">
+          <img [src]="sc.film?.photo || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=200'" class="rounded-3 sc-thumb" alt="thumb">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="badge-hall">Salle {{ sc.salle?.numero || '1' }}</span>
+              <span class="badge-genre">{{ sc.film?.genre?.libelle }}</span>
+            </div>
+            <h5 class="text-dark fw-bold mb-1">{{ sc.film?.titre }}</h5>
+            <div class="text-danger fw-bold small">
+              <mat-icon class="align-middle me-1 fs-6">access_time</mat-icon>
+              {{ sc.heureDebut }}h - {{ sc.heureFin }}h • <span class="text-muted">{{ sc.dateProjection }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-sm-column gap-2 w-100 w-sm-auto justify-content-end">
+          <button mat-flat-button class="btn-cinema-primary btn-sm" (click)="openBooking(sc)">
+            <mat-icon class="fs-6">confirmation_number</mat-icon> Réserver
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

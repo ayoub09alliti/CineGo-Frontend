@@ -1,0 +1,165 @@
+<!-- Hero Cinema Showcase -->
+<section class="hero-section position-relative d-flex align-items-center mb-5" *ngIf="heroFilm() as film">
+  <div class="hero-backdrop" [style.background-image]="'url(' + (film.photo || 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1600') + ')'">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container position-relative z-2 py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-7 col-md-9">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="badge bg-danger px-3 py-2 fw-bold text-uppercase">À L'Affiche</span>
+          <span class="badge-genre">{{ film.genre?.libelle || 'Cinéma' }}</span>
+          <span class="badge-country">{{ film.nationalite?.libelle || 'International' }}</span>
+        </div>
+
+        <h1 class="display-3 fw-bolder text-dark mb-3 text-shadow">{{ film.titre }}</h1>
+
+        <div class="d-flex align-items-center gap-4 text-secondary mb-4 small fw-medium">
+          <div class="d-flex align-items-center gap-1 text-dark">
+            <mat-icon class="text-warning">star</mat-icon>
+            <span class="fw-bold">4.9</span>/5
+          </div>
+          <div><mat-icon class="align-middle me-1">schedule</mat-icon>{{ film.duree }} min</div>
+          <div><mat-icon class="align-middle me-1">calendar_today</mat-icon>{{ film.annee }}</div>
+          <div *ngIf="film.realisateur"><mat-icon class="align-middle me-1">videocam</mat-icon>De {{ film.realisateur.prenom }} {{ film.realisateur.nom }}</div>
+        </div>
+
+        <p class="lead text-dark mb-4 opacity-90 fw-normal">
+          Découvrez l'expérience cinéma ultime en son immersif Dolby Atmos et projection Laser 4K.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+          <button mat-flat-button class="btn-cinema-primary btn-lg" (click)="openBooking(film)">
+            <mat-icon>confirmation_number</mat-icon>
+            Réserver Ma Séance
+          </button>
+          <a routerLink="/films" class="btn-cinema-outline btn-lg">
+            <mat-icon>explore</mat-icon>
+            Explorer le Catalogue
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick movie thumbnails slider -->
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="hero-sidebar p-3 glass-panel-gold rounded-4">
+          <h6 class="text-dark fw-bold mb-3 d-flex align-items-center gap-2">
+            <mat-icon class="text-warning">local_fire_department</mat-icon>
+            Top Sélections
+          </h6>
+          <div class="d-flex flex-column gap-2">
+            <div
+              *ngFor="let f of featuredFilms()"
+              class="film-mini-card p-2 rounded-3 d-flex align-items-center gap-3 cursor-pointer"
+              [class.active]="f.id === heroFilm()?.id"
+              (click)="setHeroFilm(f)">
+              <img [src]="f.photo || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=200'" class="film-mini-thumb rounded-2" alt="poster">
+              <div class="flex-grow-1 overflow-hidden">
+                <div class="text-dark fw-bold text-truncate">{{ f.titre }}</div>
+                <div class="text-muted small">{{ f.genre?.libelle }} • {{ f.duree }} min</div>
+              </div>
+              <mat-icon class="text-muted">chevron_right</mat-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPI Metrics Section -->
+<section class="container mb-5" *ngIf="stats() as s">
+  <div class="row g-3">
+    <div class="col-lg-3 col-sm-6">
+      <div class="glass-panel p-4 d-flex align-items-center gap-3">
+        <div class="kpi-icon-box bg-danger bg-opacity-10 text-danger">
+          <mat-icon>movie</mat-icon>
+        </div>
+        <div>
+          <h3 class="fw-bold mb-0 text-dark">{{ s.totalFilms }}</h3>
+          <span class="text-muted small">Films Disponibles</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+      <div class="glass-panel p-4 d-flex align-items-center gap-3">
+        <div class="kpi-icon-box bg-warning bg-opacity-15 text-warning">
+          <mat-icon>theater_comedy</mat-icon>
+        </div>
+        <div>
+          <h3 class="fw-bold mb-0 text-dark">{{ s.totalSalles }}</h3>
+          <span class="text-muted small">Salles Équipées</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+      <div class="glass-panel p-4 d-flex align-items-center gap-3">
+        <div class="kpi-icon-box bg-info bg-opacity-10 text-info">
+          <mat-icon>schedule</mat-icon>
+        </div>
+        <div>
+          <h3 class="fw-bold mb-0 text-dark">{{ s.totalSeances }}</h3>
+          <span class="text-muted small">Séances Programmées</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+      <div class="glass-panel p-4 d-flex align-items-center gap-3">
+        <div class="kpi-icon-box bg-success bg-opacity-10 text-success">
+          <mat-icon>person</mat-icon>
+        </div>
+        <div>
+          <h3 class="fw-bold mb-0 text-dark">{{ s.totalActeurs + s.totalRealisateurs }}</h3>
+          <span class="text-muted small">Acteurs & Réalisateurs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Today's Screenings Grid -->
+<section class="container mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold text-dark mb-1">Programme du Jour</h2>
+      <p class="text-muted small mb-0">Réservez vos places pour les séances d'aujourd'hui</p>
+    </div>
+    <a routerLink="/seances" class="btn-cinema-outline btn-sm">
+      Voir Tout le Programme <mat-icon class="ms-1">arrow_forward</mat-icon>
+    </a>
+  </div>
+
+  <div class="row g-4">
+    <div *ngFor="let sc of todaySeances()" class="col-lg-3 col-md-6">
+      <div class="glass-panel h-100 p-3 d-flex flex-column justify-content-between card-hover">
+        <div>
+          <div class="position-relative overflow-hidden rounded-3 mb-3">
+            <img [src]="sc.film?.photo || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600'" class="w-100 seance-card-img" alt="poster">
+            <span class="badge-hall position-absolute top-0 start-0 m-2">Salle {{ sc.salle?.numero }}</span>
+          </div>
+
+          <h5 class="fw-bold text-dark mb-1">{{ sc.film?.titre }}</h5>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge-genre">{{ sc.film?.genre?.libelle }}</span>
+            <span class="text-muted small">{{ sc.film?.duree }} min</span>
+          </div>
+        </div>
+
+        <div class="pt-3 border-top border-light mt-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="d-flex align-items-center gap-1 text-danger fw-bold">
+              <mat-icon class="fs-6">access_time</mat-icon>
+              <span>{{ sc.heureDebut }}h - {{ sc.heureFin }}h</span>
+            </div>
+            <span class="text-muted small">Cap: {{ sc.salle?.capacite }}</span>
+          </div>
+          <button mat-flat-button class="btn-cinema-primary w-100" (click)="openBooking(sc.film, sc)">
+            <mat-icon>confirmation_number</mat-icon>
+            Réserver
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

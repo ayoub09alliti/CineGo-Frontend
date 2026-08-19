@@ -1,0 +1,147 @@
+<div class="container py-5 mt-4">
+  <!-- Page Header -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h1 class="fw-bold text-dark mb-1">Catalogue des Films</h1>
+      <p class="text-muted small mb-0">Explorez les œuvres cinématographiques, genres et distributions</p>
+    </div>
+  </div>
+
+  <!-- Filter & Search Toolbar -->
+  <div class="glass-panel p-3 mb-4">
+    <div class="row g-3 align-items-center">
+      <div class="col-lg-5 col-md-6">
+        <div class="position-relative">
+          <input
+            type="text"
+            class="form-control cinema-input ps-4"
+            placeholder="Rechercher par titre ou réalisateur..."
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+          />
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <select class="form-select cinema-input" [ngModel]="selectedGenreId()" (ngModelChange)="selectedGenreId.set($event)">
+          <option [ngValue]="null">Tous les Genres</option>
+          <option *ngFor="let g of genres()" [value]="g.id">{{ g.libelle }}</option>
+        </select>
+      </div>
+
+      <div class="col-lg-3 d-flex justify-content-lg-end gap-2">
+        <div class="btn-group" role="group">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [class.active]="viewMode() === 'grid'"
+            (click)="viewMode.set('grid')">
+            <mat-icon class="align-middle">grid_view</mat-icon>
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [class.active]="viewMode() === 'table'"
+            (click)="viewMode.set('table')">
+            <mat-icon class="align-middle">table_rows</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Films Grid View -->
+  <div class="row g-4" *ngIf="viewMode() === 'grid'">
+    <div *ngFor="let film of filteredFilms()" class="col-lg-4 col-md-6">
+      <div class="glass-panel h-100 p-0 overflow-hidden d-flex flex-column justify-content-between film-card">
+        <div>
+          <!-- Movie Poster & Badges -->
+          <div class="position-relative poster-box" (click)="openDetailDialog(film)">
+            <img [src]="film.photo || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600'" class="w-100 film-poster-img" alt="poster">
+            <div class="poster-overlay d-flex align-items-center justify-content-center">
+              <button mat-mini-fab class="bg-danger text-white">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </div>
+            <div class="position-absolute top-0 start-0 m-3 d-flex flex-column gap-1">
+              <span class="badge-genre">{{ film.genre?.libelle || 'Cinéma' }}</span>
+              <span class="badge-country" *ngIf="film.nationalite">{{ film.nationalite.libelle }}</span>
+            </div>
+            <div class="position-absolute bottom-0 end-0 m-3 badge bg-dark bg-opacity-75 text-white fw-bold">
+              {{ film.annee }}
+            </div>
+          </div>
+
+          <!-- Movie Content -->
+          <div class="p-3">
+            <h5 class="fw-bold text-dark mb-1 cursor-pointer" (click)="openDetailDialog(film)">{{ film.titre }}</h5>
+            <div class="d-flex align-items-center gap-3 text-muted small mb-3">
+              <span><mat-icon class="align-middle me-1 fs-6">schedule</mat-icon>{{ film.duree }} min</span>
+              <span *ngIf="film.realisateur"><mat-icon class="align-middle me-1 fs-6">videocam</mat-icon>{{ film.realisateur.nom }}</span>
+            </div>
+
+            <!-- Cast Chips -->
+            <div class="d-flex flex-wrap gap-1 mb-2" *ngIf="film.acteurs && film.acteurs.length > 0">
+              <span *ngFor="let a of film.acteurs.slice(0, 3)" class="badge bg-light text-dark border border-secondary border-opacity-25 small">
+                {{ a.prenom }} {{ a.nom }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer Actions -->
+        <div class="p-3 pt-0 d-flex justify-content-between align-items-center border-top border-light mt-2">
+          <div>
+            <button mat-button class="text-secondary small p-0" (click)="openDetailDialog(film)">
+              <mat-icon class="fs-6 me-1">info</mat-icon> Détails
+            </button>
+          </div>
+          <button mat-flat-button class="btn-cinema-primary btn-sm" (click)="openBooking(film)">
+            <mat-icon class="fs-6">confirmation_number</mat-icon> Réserver
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredFilms().length === 0" class="col-12 text-center py-5">
+      <mat-icon class="fs-1 text-muted mb-2">movie_filter</mat-icon>
+      <h4 class="text-dark">Aucun film trouvé</h4>
+      <p class="text-muted small">Essayez d'ajuster votre recherche ou filtre par genre.</p>
+    </div>
+  </div>
+
+  <!-- Films Table View -->
+  <div class="table-responsive glass-panel p-3 rounded-4" *ngIf="viewMode() === 'table'">
+    <table class="table table-light table-hover align-middle mb-0">
+      <thead>
+        <tr class="text-muted small text-uppercase">
+          <th>Affiche</th>
+          <th>Titre</th>
+          <th>Année</th>
+          <th>Durée</th>
+          <th>Genre</th>
+          <th>Nationalité</th>
+          <th>Réalisateur</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let film of filteredFilms()">
+          <td>
+            <img [src]="film.photo || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=100'" class="rounded-2" style="width: 45px; height: 45px; object-fit: cover;" alt="poster">
+          </td>
+          <td class="fw-bold text-dark cursor-pointer" (click)="openDetailDialog(film)">{{ film.titre }}</td>
+          <td>{{ film.annee }}</td>
+          <td>{{ film.duree }} min</td>
+          <td><span class="badge-genre">{{ film.genre?.libelle || '-' }}</span></td>
+          <td><span class="badge-country">{{ film.nationalite?.libelle || '-' }}</span></td>
+          <td>{{ film.realisateur ? (film.realisateur.prenom + ' ' + film.realisateur.nom) : '-' }}</td>
+          <td class="text-end">
+            <button mat-icon-button class="text-primary" (click)="openDetailDialog(film)" title="Voir Détails"><mat-icon>visibility</mat-icon></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
