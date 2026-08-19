@@ -1,6 +1,6 @@
 <!-- Hero Cinema Showcase -->
 <section class="hero-section position-relative d-flex align-items-center mb-5" *ngIf="heroFilm() as film">
-  <div class="hero-backdrop" [style.background-image]="'url(' + (film.photo || 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1600') + ')'">
+  <div class="hero-backdrop" [style.background-image]="film.photo ? 'url(' + film.photo + ')' : 'none'">
     <div class="hero-overlay"></div>
   </div>
 
@@ -10,7 +10,7 @@
         <div class="d-flex align-items-center gap-2 mb-3">
           <span class="badge bg-danger px-3 py-2 fw-bold text-uppercase">À L'Affiche</span>
           <span class="badge-genre">{{ film.genre?.libelle || 'Cinéma' }}</span>
-          <span class="badge-country">{{ film.nationalite?.libelle || 'International' }}</span>
+          <span class="badge-country" *ngIf="film.nationalite">{{ film.nationalite.libelle }}</span>
         </div>
 
         <h1 class="display-3 fw-bolder text-dark mb-3 text-shadow">{{ film.titre }}</h1>
@@ -54,7 +54,13 @@
               class="film-mini-card p-2 rounded-3 d-flex align-items-center gap-3 cursor-pointer"
               [class.active]="f.id === heroFilm()?.id"
               (click)="setHeroFilm(f)">
-              <img [src]="f.photo || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=200'" class="film-mini-thumb rounded-2" alt="poster">
+              @if (f.photo) {
+                <img [src]="f.photo" class="film-mini-thumb rounded-2" alt="poster">
+              } @else {
+                <div class="film-mini-thumb rounded-2 bg-light border border-secondary border-opacity-25 d-flex align-items-center justify-content-center text-danger">
+                  <mat-icon class="fs-6">movie_filter</mat-icon>
+                </div>
+              }
               <div class="flex-grow-1 overflow-hidden">
                 <div class="text-dark fw-bold text-truncate">{{ f.titre }}</div>
                 <div class="text-muted small">{{ f.genre?.libelle }} • {{ f.duree }} min</div>
@@ -135,7 +141,15 @@
       <div class="glass-panel h-100 p-3 d-flex flex-column justify-content-between card-hover">
         <div>
           <div class="position-relative overflow-hidden rounded-3 mb-3">
-            <img [src]="sc.film?.photo || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600'" class="w-100 seance-card-img" alt="poster">
+            @if (sc.film?.photo) {
+              <img [src]="sc.film?.photo" class="w-100 seance-card-img" alt="poster">
+            } @else {
+              <div class="poster-placeholder-card" style="height: 180px;">
+                <mat-icon class="placeholder-icon mb-1 fs-3">movie_filter</mat-icon>
+                <div class="placeholder-title small">{{ sc.film?.titre }}</div>
+                <div class="placeholder-tag mt-1 xsmall">Photo à venir</div>
+              </div>
+            }
             <span class="badge-hall position-absolute top-0 start-0 m-2">Salle {{ sc.salle?.numero }}</span>
           </div>
 

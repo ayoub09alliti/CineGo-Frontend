@@ -3,7 +3,7 @@
   <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
     <div>
       <h1 class="fw-bold text-dark mb-1">Catalogue des Films</h1>
-      <p class="text-muted small mb-0">Explorez les œuvres cinématographiques, genres et distributions</p>
+      <p class="text-secondary fw-semibold mb-0">Explorez les œuvres cinématographiques, genres et distributions</p>
     </div>
   </div>
 
@@ -57,7 +57,15 @@
         <div>
           <!-- Movie Poster & Badges -->
           <div class="position-relative poster-box" (click)="openDetailDialog(film)">
-            <img [src]="film.photo || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600'" class="w-100 film-poster-img" alt="poster">
+            @if (film.photo) {
+              <img [src]="film.photo" class="w-100 film-poster-img" alt="poster">
+            } @else {
+              <div class="poster-placeholder-card h-100">
+                <mat-icon class="placeholder-icon">movie_filter</mat-icon>
+                <div class="placeholder-title">{{ film.titre }}</div>
+                <div class="placeholder-tag mt-1"><mat-icon class="align-middle me-1 fs-6">add_a_photo</mat-icon> Photo à venir (Admin)</div>
+              </div>
+            }
             <div class="poster-overlay d-flex align-items-center justify-content-center">
               <button mat-mini-fab class="bg-danger text-white">
                 <mat-icon>visibility</mat-icon>
@@ -67,7 +75,7 @@
               <span class="badge-genre">{{ film.genre?.libelle || 'Cinéma' }}</span>
               <span class="badge-country" *ngIf="film.nationalite">{{ film.nationalite.libelle }}</span>
             </div>
-            <div class="position-absolute bottom-0 end-0 m-3 badge bg-dark bg-opacity-75 text-white fw-bold">
+            <div class="position-absolute bottom-0 end-0 m-3 badge bg-dark text-white fw-bold">
               {{ film.annee }}
             </div>
           </div>
@@ -129,7 +137,13 @@
       <tbody>
         <tr *ngFor="let film of filteredFilms()">
           <td>
-            <img [src]="film.photo || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=100'" class="rounded-2" style="width: 45px; height: 45px; object-fit: cover;" alt="poster">
+            @if (film.photo) {
+              <img [src]="film.photo" class="rounded-2" style="width: 45px; height: 45px; object-fit: cover;" alt="poster">
+            } @else {
+              <div class="rounded-2 bg-light border border-secondary border-opacity-25 d-flex align-items-center justify-content-center text-danger" style="width: 45px; height: 45px;" title="Photo à venir">
+                <mat-icon class="fs-6">movie_filter</mat-icon>
+              </div>
+            }
           </td>
           <td class="fw-bold text-dark cursor-pointer" (click)="openDetailDialog(film)">{{ film.titre }}</td>
           <td>{{ film.annee }}</td>

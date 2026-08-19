@@ -26,61 +26,51 @@ export class FilmService {
   private mockFilms: Film[] = [
     {
       id: 1,
-      titre: 'Pulp Fiction',
-      duree: 154,
-      annee: 1994,
-      genre: { id: 1, libelle: 'Action' },
+      titre: 'Dune: Deuxième Partie',
+      duree: 166,
+      annee: 2024,
+      photo: '',
+      genre: { id: 4, libelle: 'Science-Fiction' },
       nationalite: { id: 2, libelle: 'Américaine' },
-      realisateur: { id: 1, nom: 'Tarantino', prenom: 'Quentin', typePersonne: 'REALISATEUR' },
+      realisateur: { id: 1, nom: 'Villeneuve', prenom: 'Denis', typePersonne: 'REALISATEUR' },
       acteurs: [
-        { id: 2, nom: 'DiCaprio', prenom: 'Leonardo', typePersonne: 'ACTEUR' }
-      ],
-      medias: [
-        { id: 1, media: 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=800', typeMedia: 'IMAGE' }
+        { id: 1, nom: 'Chalamet', prenom: 'Timothée', typePersonne: 'ACTEUR' }
       ]
     },
     {
       id: 2,
-      titre: 'Inception',
-      duree: 148,
-      annee: 2010,
-      genre: { id: 4, libelle: 'Science-Fiction' },
+      titre: 'Oppenheimer',
+      duree: 180,
+      annee: 2023,
+      photo: '',
+      genre: { id: 3, libelle: 'Drame' },
       nationalite: { id: 2, libelle: 'Américaine' },
-      realisateur: { id: 4, nom: 'Lynch', prenom: 'David', typePersonne: 'REALISATEUR' },
+      realisateur: { id: 2, nom: 'Nolan', prenom: 'Christopher', typePersonne: 'REALISATEUR' },
       acteurs: [
-        { id: 2, nom: 'DiCaprio', prenom: 'Leonardo', typePersonne: 'ACTEUR' }
-      ],
-      medias: [
-        { id: 2, media: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800', typeMedia: 'IMAGE' }
+        { id: 2, nom: 'Murphy', prenom: 'Cillian', typePersonne: 'ACTEUR' }
       ]
     },
     {
       id: 3,
-      titre: 'Mandabi',
-      duree: 90,
-      annee: 1968,
+      titre: 'Le Comte de Monte-Cristo',
+      duree: 178,
+      annee: 2024,
+      photo: '',
       genre: { id: 3, libelle: 'Drame' },
-      nationalite: { id: 3, libelle: 'Sénégalaise' },
-      realisateur: { id: 3, nom: 'Sembene', prenom: 'Ousmane', typePersonne: 'REALISATEUR' },
-      acteurs: [],
-      medias: [
-        { id: 3, media: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800', typeMedia: 'IMAGE' }
-      ]
+      nationalite: { id: 1, libelle: 'Française' },
+      realisateur: { id: 3, nom: 'Delaporte', prenom: 'Matthieu', typePersonne: 'REALISATEUR' },
+      acteurs: []
     },
     {
       id: 4,
-      titre: 'Kill Bill',
-      duree: 111,
-      annee: 2003,
+      titre: 'Gladiateur II',
+      duree: 148,
+      annee: 2024,
+      photo: '',
       genre: { id: 1, libelle: 'Action' },
       nationalite: { id: 2, libelle: 'Américaine' },
-      realisateur: { id: 1, nom: 'Tarantino', prenom: 'Quentin', typePersonne: 'REALISATEUR' },
-      acteurs: [
-        { id: 2, nom: 'DiCaprio', prenom: 'Leonardo', typePersonne: 'ACTEUR' }
-      ],
-      medias: [
-        { id: 4, media: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800', typeMedia: 'IMAGE' }
-      ]
+      realisateur: { id: 4, nom: 'Scott', prenom: 'Ridley', typePersonne: 'REALISATEUR' },
+      acteurs: []
     }
   ];
 
@@ -102,14 +92,8 @@ export class FilmService {
   }
 
   resolveMediaUrl(urlOrPath?: string, filmTitle?: string): string {
-    if (!urlOrPath) {
-      if (filmTitle) {
-        const key = filmTitle.toLowerCase().trim();
-        for (const [title, img] of Object.entries(this.posterDefaults)) {
-          if (key.includes(title)) return img;
-        }
-      }
-      return 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800';
+    if (!urlOrPath || !urlOrPath.trim()) {
+      return '';
     }
 
     if (urlOrPath.startsWith('http://') || urlOrPath.startsWith('https://')) {

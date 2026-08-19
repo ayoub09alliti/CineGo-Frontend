@@ -246,16 +246,15 @@ import { NotificationService } from '../../../core/services/notification.service
     }
 
     .section-heading {
-      font-family: 'Playfair Display', serif;
       font-size: 1.15rem;
       font-weight: 700;
-      color: #F5F4F2;
+      color: #0f172a;
       display: flex;
       align-items: center;
       gap: 8px;
 
       mat-icon {
-        color: #E63946;
+        color: #e63946;
         font-size: 20px;
         width: 20px;
         height: 20px;
@@ -265,30 +264,30 @@ import { NotificationService } from '../../../core/services/notification.service
     .director-box {
       .label {
         font-size: 0.8rem;
-        color: #94a3b8;
+        color: #64748b;
         margin-right: 6px;
       }
       .director-name {
         font-weight: 600;
-        color: #FFB703;
+        color: #e63946;
       }
     }
 
     .label {
       font-size: 0.8rem;
-      color: #94a3b8;
+      color: #64748b;
     }
 
     .actor-chip {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
       padding: 4px 10px;
       border-radius: 20px;
       font-size: 0.8rem;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      color: #e2e8f0;
+      color: #0f172a;
 
       mat-icon {
         font-size: 14px;
@@ -304,15 +303,15 @@ import { NotificationService } from '../../../core/services/notification.service
       padding-right: 8px;
 
       .review-item {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
         border-radius: 10px;
         padding: 10px 14px;
 
         .review-author {
           font-size: 0.85rem;
           font-weight: 600;
-          color: #e2e8f0;
+          color: #0f172a;
           display: flex;
           align-items: center;
           gap: 4px;
@@ -321,7 +320,7 @@ import { NotificationService } from '../../../core/services/notification.service
             font-size: 16px;
             width: 16px;
             height: 16px;
-            color: #94a3b8;
+            color: #64748b;
           }
         }
 
@@ -329,31 +328,31 @@ import { NotificationService } from '../../../core/services/notification.service
           font-size: 14px;
           width: 14px;
           height: 14px;
-          color: #475569;
+          color: #cbd5e1;
 
           &.filled {
-            color: #FFB703;
+            color: #eab308;
           }
         }
 
         .review-comment {
           font-size: 0.85rem;
-          color: #cbd5e1;
+          color: #334155;
           margin-top: 4px;
         }
       }
     }
 
     .rating-box-card {
-      background: rgba(11, 11, 16, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 14px;
       padding: 1.25rem;
 
       .rating-box-title {
         font-size: 1rem;
         font-weight: 700;
-        color: #F5F4F2;
+        color: #0f172a;
         display: flex;
         align-items: center;
         gap: 6px;

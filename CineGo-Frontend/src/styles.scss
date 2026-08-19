@@ -1,6 +1,6 @@
 // =============================================================================
-// eCine Design System: Modern Light & Friendly Cinema Theme
-// Combining Bootstrap 5 & Angular Material with Clean Visual Harmony
+// eCine Design System: High-Contrast Light Cinema Theme
+// Combining Bootstrap 5 & Angular Material with Maximum Visual Clarity
 // =============================================================================
 
 // 1. Bootstrap 5 & Bootstrap Icons
@@ -12,23 +12,21 @@
   --cinema-bg: #f8fafc;
   --cinema-surface: #ffffff;
   --cinema-surface-elevated: #f1f5f9;
-  --cinema-surface-glass: rgba(255, 255, 255, 0.95);
-  --cinema-border: #e2e8f0;
-  --cinema-border-gold: rgba(202, 138, 4, 0.3);
+  --cinema-surface-glass: #ffffff;
+  --cinema-border: #cbd5e1;
+  --cinema-border-gold: rgba(202, 138, 4, 0.35);
   --cinema-border-glow: rgba(230, 57, 70, 0.2);
 
   --cinema-red: #e63946;
   --cinema-red-hover: #d90429;
-  --cinema-red-glow: rgba(230, 57, 70, 0.2);
+  --cinema-red-glow: rgba(230, 57, 70, 0.25);
 
   --cinema-gold: #d97706;
   --cinema-gold-hover: #b45309;
-  --cinema-gold-glow: rgba(217, 119, 6, 0.2);
+  --cinema-gold-glow: rgba(217, 119, 6, 0.25);
 
   --cinema-dark: #0f172a;
   --cinema-navy: #1e293b;
-  --cinema-purple: #7c3aed;
-  --cinema-emerald: #059669;
 
   --cinema-text-main: #0f172a;
   --cinema-text-muted: #475569;
@@ -43,10 +41,9 @@
   --radius-lg: 20px;
   --radius-xl: 28px;
 
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
-  --shadow-glow: 0 0 25px rgba(230, 57, 70, 0.15);
 }
 
 // 3. Global Base Styles
@@ -63,9 +60,9 @@ html, body {
 
 h1, h2, h3, h4, h5, h6, .brand-font {
   font-family: var(--font-serif);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.01em;
-  color: var(--cinema-text-main);
+  color: var(--cinema-text-main) !important;
 }
 
 a {
@@ -74,35 +71,61 @@ a {
   transition: all 0.2s ease-in-out;
 }
 
+.text-muted {
+  color: #475569 !important;
+}
+
+.text-secondary {
+  color: #64748b !important;
+}
+
 // 4. Glassmorphism & Card Utilities
 .glass-panel {
-  background: var(--cinema-surface);
-  border: 1px solid var(--cinema-border);
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .glass-panel:hover {
-  border-color: #cbd5e1;
-  box-shadow: var(--shadow-lg);
+  border-color: #94a3b8 !important;
+  box-shadow: var(--shadow-md) !important;
 }
 
 .glass-panel-gold {
-  border: 1px solid var(--cinema-border-gold);
-  background: linear-gradient(135deg, rgba(254, 243, 199, 0.3) 0%, #ffffff 100%);
+  border: 1px solid var(--cinema-border-gold) !important;
+  background: linear-gradient(135deg, #fef3c7 0%, #ffffff 100%) !important;
 }
 
-.glass-panel-glow {
-  box-shadow: 0 10px 30px rgba(230, 57, 70, 0.08);
-  border: 1px solid var(--cinema-border-glow);
+// 5. Form Input Controls
+.cinema-input, .form-control, .form-select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.65rem 1rem !important;
+  font-size: 0.92rem !important;
+  font-weight: 500 !important;
+  box-shadow: var(--shadow-sm) !important;
+
+  &:focus {
+    outline: none !important;
+    border-color: #e63946 !important;
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15) !important;
+  }
+
+  &::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+  }
 }
 
-// 5. Custom Button Styles
+// 6. Custom Button Styles
 .btn-cinema-primary {
-  background: linear-gradient(135deg, var(--cinema-red) 0%, var(--cinema-red-hover) 100%);
+  background: linear-gradient(135deg, var(--cinema-red) 0%, var(--cinema-red-hover) 100%) !important;
   color: #ffffff !important;
-  border: none;
+  border: none !important;
   font-family: var(--font-body);
   font-weight: 600;
   padding: 0.6rem 1.4rem;
@@ -114,7 +137,7 @@ a {
   transition: all 0.25s ease;
 
   &:hover {
-    background: linear-gradient(135deg, #ff4d5a 0%, var(--cinema-red) 100%);
+    background: linear-gradient(135deg, #ff4d5a 0%, var(--cinema-red) 100%) !important;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(230, 57, 70, 0.35);
   }
@@ -124,32 +147,12 @@ a {
   }
 }
 
-.btn-cinema-gold {
-  background: linear-gradient(135deg, var(--cinema-red) 0%, var(--cinema-red-hover) 100%);
-  color: #ffffff !important;
-  border: none;
-  font-family: var(--font-body);
-  font-weight: 700;
-  padding: 0.6rem 1.4rem;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 4px 15px var(--cinema-red-glow);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.25s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 22px rgba(230, 57, 70, 0.4);
-  }
-}
-
 .btn-cinema-outline {
-  background: #ffffff;
-  color: var(--cinema-text-main) !important;
-  border: 1px solid var(--cinema-border);
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
   font-family: var(--font-body);
-  font-weight: 500;
+  font-weight: 600;
   padding: 0.55rem 1.25rem;
   border-radius: var(--radius-sm);
   display: inline-flex;
@@ -158,45 +161,45 @@ a {
   transition: all 0.25s ease;
 
   &:hover {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
+    background: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
     transform: translateY(-2px);
   }
 }
 
-// 6. Custom Badges & Tags
+// 7. Custom Badges & Tags
 .badge-genre {
-  background: rgba(230, 57, 70, 0.1);
-  color: #e63946;
-  border: 1px solid rgba(230, 57, 70, 0.25);
-  font-weight: 600;
-  font-size: 0.75rem;
-  padding: 0.3rem 0.65rem;
+  background: rgba(230, 57, 70, 0.12) !important;
+  color: #d90429 !important;
+  border: 1px solid rgba(230, 57, 70, 0.3) !important;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.7rem;
   border-radius: 999px;
   letter-spacing: 0.02em;
 }
 
 .badge-country {
-  background: rgba(217, 119, 6, 0.1);
-  color: #d97706;
-  border: 1px solid rgba(217, 119, 6, 0.25);
-  font-weight: 600;
-  font-size: 0.75rem;
-  padding: 0.3rem 0.65rem;
+  background: rgba(217, 119, 6, 0.12) !important;
+  color: #b45309 !important;
+  border: 1px solid rgba(217, 119, 6, 0.3) !important;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.7rem;
   border-radius: 999px;
 }
 
 .badge-hall {
-  background: rgba(15, 23, 42, 0.06);
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #0f172a !important;
   font-weight: 700;
   font-size: 0.8rem;
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-sm);
 }
 
-// 7. Custom Scrollbars
+// 8. Custom Scrollbars
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -212,17 +215,13 @@ a {
   background: #94a3b8;
 }
 
-// 8. Angular Material Light Theme Overrides
+// 9. Angular Material Overrides
 .mat-mdc-dialog-container .mdc-dialog__surface {
   background-color: #ffffff !important;
-  color: var(--cinema-text-main) !important;
-  border: 1px solid var(--cinema-border) !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
   border-radius: var(--radius-lg) !important;
   box-shadow: var(--shadow-lg) !important;
-}
-
-.mat-mdc-form-field {
-  width: 100%;
 }
 
 .mat-mdc-menu-panel {
@@ -230,16 +229,13 @@ a {
   border: 1px solid #e2e8f0 !important;
   border-radius: 12px !important;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12) !important;
-  overflow: hidden !important;
 
   .mat-mdc-menu-item {
-    color: #1e293b !important;
-    font-family: var(--font-body) !important;
-    font-size: 0.88rem !important;
+    color: #0f172a !important;
+    font-weight: 500 !important;
 
     mat-icon {
       color: #64748b !important;
-      margin-right: 8px !important;
     }
 
     &:hover {
@@ -253,11 +249,44 @@ a {
   }
 }
 
-.mat-mdc-snack-bar-container {
-  &.cinema-snack {
-    --mdc-snackbar-container-color: #0f172a;
-    --mdc-snackbar-supporting-text-color: #ffffff;
-    border-left: 4px solid var(--cinema-red);
-    border-radius: var(--radius-sm);
+// 10. Poster Placeholder Component Styles
+.poster-placeholder-card {
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 2px dashed #cbd5e1;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  transition: all 0.25s ease;
+
+  .placeholder-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+    color: #e63946;
+    margin-bottom: 0.5rem;
+  }
+
+  .placeholder-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .placeholder-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
   }
 }
